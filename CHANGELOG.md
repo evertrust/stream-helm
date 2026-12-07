@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.6.0](https://github.com/evertrust/stream-helm/compare/v2.5.0...v2.6.0) (2026-12-07)
+
+
+### Features
+
+* add route.publicFilters to set filters on the public route ([#181](https://github.com/evertrust/stream-helm/issues/181)) ([6cbdcf7](https://github.com/evertrust/stream-helm/commit/6cbdcf719dc3d48dcadbe7ad9d2cf0555b043022))
+
 ## [2.5.0](https://github.com/evertrust/stream-helm/compare/v2.4.1...v2.5.0) (2026-11-23)
 
 
