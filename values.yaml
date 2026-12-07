@@ -454,6 +454,17 @@ route:
   ##           value: some-value
   ##
   filters: []
+  ## Extra filters applied to the <fullname>-public route, for instance to forward a client certificate
+  ## header to endpoints listed in route.publicPaths. Rendered as a template.
+  ## @example
+  ## publicFilters:
+  ##   - type: RequestHeaderModifier
+  ##     requestHeaderModifier:
+  ##       set:
+  ##         - name: ssl-client-cert
+  ##           value: "%DOWNSTREAM_PEER_CERT%"
+  ##
+  publicFilters: []
   ## Unauthenticated PKI endpoints relying parties must reach from anywhere, matched as PathPrefix on the
   ## <fullname>-public route over HTTPS and HTTP. Set to [] to not render the <fullname>-public route.
   ## A path cannot be in both route.publicPaths and route.http.plainPaths.

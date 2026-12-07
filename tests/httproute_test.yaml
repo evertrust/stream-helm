@@ -253,6 +253,34 @@ tests:
           path: spec.rules[1].filters[1]
         documentIndex: 2
 
+  - it: should render public filters on the public route only
+    template: httproute.yml
+    values:
+      - ./values/route.yaml
+    set:
+      route.publicFilters:
+        - type: RequestHeaderModifier
+          requestHeaderModifier:
+            set:
+              - name: x-release
+                value: "{{ .Release.Name }}"
+    asserts:
+      - notExists:
+          path: spec.rules[0].filters
+        documentIndex: 0
+      - equal:
+          path: spec.rules[0].filters
+          value:
+            - type: RequestHeaderModifier
+              requestHeaderModifier:
+                set:
+                  - name: x-release
+                    value: stream
+        documentIndex: 1
+      - notExists:
+          path: spec.rules[0].filters
+        documentIndex: 2
+
   - it: should use custom public and plain paths
     template: httproute.yml
     values:
